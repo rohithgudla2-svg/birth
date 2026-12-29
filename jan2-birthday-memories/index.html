@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy Birthday — A Scrapbook of Us</title>
+  <meta name="description" content="A warm digital scrapbook of our favorite memories, made for January 2nd." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23b96b62'/%3E%3Cpath d='M32 47s-14-8.8-14-18.5C18 23.2 22 19 27 19c2.7 0 5 1.4 5 1.4S34.3 19 37 19c5 0 9 4.2 9 9.5C46 38.2 32 47 32 47z' fill='%23fbf6ee'/%3E%3C/svg%3E" />
+
+  <!-- Editorial serif, handwritten pen, clean body & typewriter stamp fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Courier+Prime:wght@400;700&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css?v=3" />
+</head>
+<body>
+  <!-- Full-viewport confetti canvas -->
+  <canvas id="confetti-canvas" aria-hidden="true"></canvas>
+
+  <!-- ==================== SECRET PASSWORD LOCK SCREEN ==================== -->
+  <section
+    class="lock-screen hidden"
+    id="lock-screen"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="lock-title"
+  >
+    <!-- Soft botanical accents in lock screen corners -->
+    <svg class="lock-botanical lock-botanical--tr" viewBox="0 0 180 220" fill="none" aria-hidden="true">
+      <path d="M160 12C125 65 86 118 28 196" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/>
+      <path d="M126 62C148 70 158 92 146 108C128 104 116 84 126 62Z" stroke="currentColor" stroke-width="1.1" fill="currentColor" fill-opacity="0.08"/>
+      <path d="M98 102C72 106 58 124 62 142C80 144 96 126 98 102Z" stroke="currentColor" stroke-width="1.1" fill="currentColor" fill-opacity="0.08"/>
+      <path d="M74 136C96 144 106 164 96 178C78 176 66 158 74 136Z" stroke="currentColor" stroke-width="1.1" fill="currentColor" fill-opacity="0.08"/>
+    </svg>
+    <svg class="lock-botanical lock-botanical--bl" viewBox="0 0 180 220" fill="none" aria-hidden="true">
+      <path d="M20 208C55 155 94 102 152 24" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/>
+      <path d="M54 158C32 150 22 128 34 112C52 116 64 136 54 158Z" stroke="currentColor" stroke-width="1.1" fill="currentColor" fill-opacity="0.08"/>
+      <path d="M82 118C108 114 122 96 118 78C100 76 84 94 82 118Z" stroke="currentColor" stroke-width="1.1" fill="currentColor" fill-opacity="0.08"/>
+    </svg>
+
+    <div class="lock-card">
+      <div class="washi-tape washi-tape--blush lock-tape" aria-hidden="true"></div>
+
+      <!-- Wax seal padlock emblem -->
+      <div class="lock-seal" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="5" y="11" width="14" height="10" rx="2.2"/>
+          <path d="M8 11V7.5a4 4 0 0 1 8 0V11"/>
+          <circle cx="12" cy="16" r="1.2" fill="currentColor" stroke="none"/>
+        </svg>
+      </div>
+
+      <span class="lock-stamp" id="lock-stamp">PRIVATE · JAN 02</span>
+      <h1 class="lock-title" id="lock-title">A Little Secret Scrapbook</h1>
+      <p class="lock-subtitle" id="lock-subtitle">
+        Enter our secret password to open your birthday surprise.
+      </p>
+
+      <form class="lock-form" id="lock-form" autocomplete="off">
+        <div class="lock-input-wrap" id="lock-input-wrap">
+          <input
+            type="password"
+            id="lock-input"
+            class="lock-input"
+            placeholder="Enter password..."
+            aria-label="Scrapbook password"
+            required
+          />
+          <button
+            type="button"
+            class="lock-eye-btn"
+            id="lock-eye-btn"
+            aria-label="Show password"
+            title="Show or hide password"
+          >
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M2.5 12s3.5-6.5 9.5-6.5S21.5 12 21.5 12s-3.5 6.5-9.5 6.5S2.5 12 2.5 12z"/>
+              <circle cx="12" cy="12" r="3"/>
+            </svg>
+          </button>
+        </div>
+
+        <p class="lock-error hidden" id="lock-error" role="alert"></p>
+
+        <button type="submit" class="btn-primary lock-submit" id="lock-submit">
+          <span id="lock-submit-label">Unlock Scrapbook</span>
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+      </form>
+
+      <div class="lock-hint-area" id="lock-hint-area">
+        <button type="button" class="text-btn" id="lock-hint-btn">Need a hint?</button>
+        <p class="lock-hint-text hidden" id="lock-hint-text"></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Subtle floating top navigation -->
+  <header class="site-header" id="site-header">
+    <nav class="nav-pill" aria-label="Main navigation">
+      <a href="#top" class="nav-monogram" id="nav-monogram" aria-label="Back to top">J2</a>
+      <div class="nav-links">
+        <a href="#story">Our Story</a>
+        <a href="#reasons">Reasons</a>
+        <a href="#gallery">Memories</a>
+        <a href="#letter">Letter</a>
+        <button
+          type="button"
+          class="nav-lock-btn hidden"
+          id="nav-lock-btn"
+          aria-label="Lock scrapbook"
+          title="Lock scrapbook"
+        >
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="5" y="11" width="14" height="10" rx="2"/>
+            <path d="M8 11V7.5a4 4 0 0 1 8 0V11"/>
+          </svg>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <main id="top">
+    <!-- ==================== HERO — BIRTHDAY COVER ==================== -->
+    <section class="hero" id="hero">
+      <!-- Soft drifting ambient sparkles & hearts -->
+      <div class="ambient-float" aria-hidden="true">
+        <span class="float-item float-1">✦</span>
+        <span class="float-item float-2">♡</span>
+        <span class="float-item float-3">✧</span>
+        <span class="float-item float-4">♡</span>
+        <span class="float-item float-5">✦</span>
+        <span class="float-item float-6">✧</span>
+      </div>
+
+      <!-- Subtle decorative background botanical strokes -->
+      <svg class="hero-botanical hero-botanical--left" viewBox="0 0 180 260" fill="none" aria-hidden="true">
+        <path d="M22 250C42 190 78 130 146 28" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/>
+        <path d="M52 198C30 182 22 158 34 142C52 146 66 168 52 198Z" stroke="currentColor" stroke-width="1.2" fill="currentColor" fill-opacity="0.07"/>
+        <path d="M74 166C98 164 116 146 116 126C98 124 80 142 74 166Z" stroke="currentColor" stroke-width="1.2" fill="currentColor" fill-opacity="0.07"/>
+        <path d="M98 122C74 108 66 86 78 70C96 76 108 98 98 122Z" stroke="currentColor" stroke-width="1.2" fill="currentColor" fill-opacity="0.07"/>
+        <path d="M120 84C144 82 160 66 160 48C144 46 128 62 120 84Z" stroke="currentColor" stroke-width="1.2" fill="currentColor" fill-opacity="0.07"/>
+      </svg>
+
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <!-- Vintage postal stamp -->
+          <div class="airmail-stamp" aria-label="Birthday edition January 2nd">
+            <span class="stamp-top" id="stamp-top">JAN 02</span>
+            <span class="stamp-divider" aria-hidden="true">✦</span>
+            <span class="stamp-bottom" id="stamp-bottom">BIRTHDAY EDITION</span>
+          </div>
+
+          <p class="eyebrow" id="hero-eyebrow">For the most special person in my life</p>
+
+          <!-- Celebratory Headline with hand-drawn brush underline -->
+          <h1 class="hero-title" id="hero-title">
+            Happy Birthday,
+            <span class="name-highlight">
+              <span class="accent-name" id="hero-name">My Love</span>
+              <svg class="brush-underline" viewBox="0 0 260 18" fill="none" aria-hidden="true">
+                <path d="M3 13C62 4 178 2 257 11" stroke="currentColor" stroke-width="3.6" stroke-linecap="round"/>
+              </svg>
+            </span>
+          </h1>
+
+          <p class="hero-subtitle" id="hero-subtitle">
+            Every laugh, every late-night talk, every quiet moment that turned into my favorite memory — all wrapped up right here for you.
+          </p>
+
+          <!-- INTERACTIVE BIRTHDAY CAKE & WISH CARD -->
+          <div class="celebration-card" id="celebration-card">
+            <div class="washi-tape washi-tape--honey celebration-tape" aria-hidden="true"></div>
+            <div class="cake-stage">
+              <button
+                type="button"
+                class="candle-btn"
+                id="candle-btn"
+                aria-label="Tap to blow out the birthday candle and make a wish"
+              >
+                <span class="cake-svg-wrap" id="cake-wrap">
+                  <svg class="cake-svg" viewBox="0 0 128 116" width="118" height="108" fill="none" aria-hidden="true">
+                    <!-- Tiny golden sparkle stars around cake -->
+                    <path class="cake-star cake-star--1" d="M22 34l1.5 4 4 1.5-4 1.5-1.5 4-1.5-4-4-1.5 4-1.5 1.5-4z" fill="#C9964B"/>
+                    <path class="cake-star cake-star--2" d="M104 28l1.2 3.2 3.2 1.2-3.2 1.2-1.2 3.2-1.2-3.2-3.2-1.2 3.2-1.2 1.2-3.2z" fill="#B96B62"/>
+                    <circle class="cake-star cake-star--3" cx="94" cy="48" r="2" fill="#E8B96A"/>
+                    <circle class="cake-star cake-star--1" cx="32" cy="52" r="1.8" fill="#DF9C93"/>
+
+                    <!-- Glowing halo behind flame -->
+                    <circle class="flame-halo" cx="64" cy="24" r="20" fill="#F4C97A" opacity="0.48"/>
+                    <!-- Flame -->
+                    <g class="candle-flame" id="candle-flame">
+                      <path d="M64 10C70 18.5 72 23.2 72 28C72 32.6 68.4 36 64 36C59.6 36 56 32.6 56 28C56 23.2 58 18.5 64 10Z" fill="#E88E38"/>
+                      <path d="M64 18.5C67.2 23.2 68.3 26 68.3 28.6C68.3 31.3 66.4 33.2 64 33.2C61.6 33.2 59.7 31.3 59.7 28.6C59.7 26 60.8 23.2 64 18.5Z" fill="#FFF4C2"/>
+                    </g>
+                    <!-- Smoke wisps after blowing out -->
+                    <g class="candle-smoke" id="candle-smoke" opacity="0">
+                      <path d="M64 36C60 28 68 22 63 13" stroke="#9D8C80" stroke-width="2" stroke-linecap="round"/>
+                      <path d="M67 33C71 27 65 20 70 13" stroke="#B7A89C" stroke-width="1.5" stroke-linecap="round"/>
+                    </g>
+                    <!-- Candle wick -->
+                    <line x1="64" y1="36" x2="64" y2="42" stroke="#4B3B32" stroke-width="2" stroke-linecap="round"/>
+                    <!-- Candle body -->
+                    <rect x="58" y="42" width="12" height="24" rx="2.5" fill="#FBF6EE" stroke="#B96B62" stroke-width="1.6"/>
+                    <path d="M58.5 49L69.5 45M58.5 57L69.5 53M60 65L69.5 61" stroke="#E0A69E" stroke-width="1.6"/>
+                    <!-- Cake frosting top -->
+                    <path d="M26 70C26 66.5 29 64 33 64H95C99 64 102 66.5 102 70V75C102 78.2 98 81 94.2 78.3C91.5 76.4 88.2 81 84.5 81C80.5 81 78 76.2 74.2 78.3C70.5 80.5 67.5 82 64 82C60.5 82 57.5 80.5 53.8 78.3C50 76.2 47.5 81 43.5 81C39.8 81 36.5 76.4 33.8 78.3C30 81 26 78.2 26 75V70Z" fill="#FFFDF9" stroke="#B96B62" stroke-width="1.5"/>
+                    <!-- Cute pastel sprinkles -->
+                    <rect x="38" y="69" width="4.5" height="2" rx="1" transform="rotate(-18 38 69)" fill="#C9964B"/>
+                    <rect x="51" y="72" width="4.5" height="2" rx="1" transform="rotate(24 51 72)" fill="#7C8E74"/>
+                    <rect x="75" y="70" width="4.5" height="2" rx="1" transform="rotate(-14 75 70)" fill="#B96B62"/>
+                    <rect x="87" y="73" width="4.5" height="2" rx="1" transform="rotate(18 87 73)" fill="#C9964B"/>
+                    <!-- Cake base -->
+                    <path d="M28 76V97C28 99.6 30 101 32.5 101H95.5C98 101 100 99.6 100 97V76" fill="#F0D2CB" stroke="#B96B62" stroke-width="1.5"/>
+                    <path d="M28 89H100" stroke="#B96B62" stroke-width="1.3" stroke-dasharray="3.5 3.5" opacity="0.6"/>
+                    <!-- Cake plate -->
+                    <ellipse cx="64" cy="103" rx="48" ry="5.5" fill="#E8DFD3" stroke="#9C8577" stroke-width="1.3"/>
+                  </svg>
+                </span>
+              </button>
+              <div class="celebration-copy">
+                <p class="celebration-badge">✦ Make a Birthday Wish</p>
+                <p class="celebration-wish-text" id="wish-text">Tap the candle flame to make a wish</p>
+                <div class="celebration-actions">
+                  <button type="button" class="mini-pill-btn" id="confetti-btn">
+                    <span aria-hidden="true">🎉</span> Throw confetti
+                  </button>
+                  <button type="button" class="text-btn hidden" id="relight-btn">Relight candle</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="hero-actions">
+            <a href="#story" class="btn-primary">
+              <span>Explore our memories</span>
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <path d="M8 3v10M4 9l4 4 4-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </a>
+            <a href="#letter" class="btn-ghost">Open your letter ♡</a>
+          </div>
+        </div>
+
+        <!-- Stacked Polaroids + handwritten sticky note on right -->
+        <div class="hero-visual">
+          <div class="hero-stack" id="hero-polaroids" aria-label="Featured memory Polaroids"></div>
+          <div class="sticky-note" id="hero-sticky-note" aria-hidden="true">Jan 2nd · My favorite day ♡</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Organic paper wave divider -->
+    <div class="paper-wave paper-wave--to-tinted" aria-hidden="true">
+      <svg viewBox="0 0 1440 54" preserveAspectRatio="none">
+        <path d="M0 32C180 58 380 4 580 28C790 52 980 6 1200 26C1310 36 1380 32 1440 20V54H0Z" fill="currentColor"/>
+      </svg>
+    </div>
+
+    <!-- ==================== SECTION 1: OUR STORY TIMELINE ==================== -->
+    <section class="section section--tinted" id="story">
+      <div class="container">
+        <div class="section-heading reveal">
+          <p class="eyebrow" id="story-eyebrow">Chapter by chapter</p>
+          <h2 class="section-title" id="story-title">Our Story So Far</h2>
+          <p class="section-subtitle" id="story-subtitle">
+            The milestones I keep replaying in my head like a favorite film.
+          </p>
+          <div class="ink-flourish" aria-hidden="true">
+            <span></span><em>♡</em><span></span>
+          </div>
+        </div>
+
+        <div class="timeline" id="timeline"></div>
+      </div>
+    </section>
+
+    <!-- Organic paper wave divider -->
+    <div class="paper-wave paper-wave--to-cream" aria-hidden="true">
+      <svg viewBox="0 0 1440 54" preserveAspectRatio="none">
+        <path d="M0 24C220 52 440 4 680 30C920 54 1140 8 1440 28V54H0Z" fill="currentColor"/>
+      </svg>
+    </div>
+
+    <!-- ==================== SECTION 2: REASONS I ADORE YOU (FLIP CARDS) ==================== -->
+    <section class="section section--reasons" id="reasons">
+      <div class="container">
+        <div class="section-heading reveal">
+          <p class="eyebrow" id="reasons-eyebrow">Little love notes</p>
+          <h2 class="section-title" id="reasons-title">Reasons I Adore You</h2>
+          <p class="section-subtitle" id="reasons-subtitle">
+            Tap each card to flip it over and read a note written just for you.
+          </p>
+          <div class="ink-flourish" aria-hidden="true">
+            <span></span><em>✧</em><span></span>
+          </div>
+        </div>
+
+        <div class="reasons-grid" id="reasons-grid"></div>
+      </div>
+    </section>
+
+    <!-- ==================== SECTION 3: POLAROID PHOTO GALLERY ==================== -->
+    <section class="section section--dots" id="gallery">
+      <div class="container">
+        <div class="section-heading reveal">
+          <p class="eyebrow" id="gallery-eyebrow">Snapshots &amp; keepsakes</p>
+          <h2 class="section-title" id="gallery-title">Captured Moments</h2>
+          <p class="section-subtitle" id="gallery-subtitle">
+            Click any Polaroid to flip closer and read the memory behind it.
+          </p>
+          <div class="ink-flourish" aria-hidden="true">
+            <span></span><em>✦</em><span></span>
+          </div>
+        </div>
+
+        <!-- Filter tabs populated dynamically from memories.js -->
+        <div class="filter-tabs" id="filter-tabs" role="tablist" aria-label="Filter memories by category"></div>
+
+        <!-- Masonry-style tilted Polaroid wall -->
+        <div class="polaroid-grid" id="polaroid-grid"></div>
+      </div>
+    </section>
+
+    <!-- Organic paper wave divider -->
+    <div class="paper-wave paper-wave--to-letter" aria-hidden="true">
+      <svg viewBox="0 0 1440 54" preserveAspectRatio="none">
+        <path d="M0 30C260 6 520 52 780 26C1040 2 1260 46 1440 22V54H0Z" fill="currentColor"/>
+      </svg>
+    </div>
+
+    <!-- ==================== SECTION 4: INTERACTIVE LOVE LETTER ENVELOPE ==================== -->
+    <section class="section section--letter" id="letter">
+      <div class="container">
+        <div class="section-heading reveal">
+          <p class="eyebrow" id="letter-eyebrow">Sealed just for you</p>
+          <h2 class="section-title" id="letter-title">A Birthday Letter</h2>
+          <p class="section-subtitle" id="letter-subtitle">
+            Tap the wax seal below to open your letter.
+          </p>
+          <div class="ink-flourish" aria-hidden="true">
+            <span></span><em>♡</em><span></span>
+          </div>
+        </div>
+
+        <div class="envelope-stage reveal" id="envelope-stage">
+          <!-- Closed / Opening Interactive Envelope -->
+          <div class="envelope-wrapper" id="envelope-wrapper">
+            <div class="envelope" id="envelope">
+              <div class="envelope-back" aria-hidden="true"></div>
+
+              <!-- Subtle peek of letter inside -->
+              <div class="envelope-letter-peek" aria-hidden="true">
+                <span class="peek-line peek-line--short"></span>
+                <span class="peek-line"></span>
+                <span class="peek-line"></span>
+                <span class="peek-line peek-line--med"></span>
+              </div>
+
+              <!-- Side & bottom envelope folds -->
+              <div class="envelope-fold envelope-fold--left" aria-hidden="true"></div>
+              <div class="envelope-fold envelope-fold--right" aria-hidden="true"></div>
+              <div class="envelope-fold envelope-fold--bottom" aria-hidden="true"></div>
+
+              <!-- Top triangular flap (rotates open in 3D) -->
+              <div class="envelope-flap" aria-hidden="true"></div>
+
+              <!-- Postage stamp & To label -->
+              <div class="envelope-postmark" aria-hidden="true">
+                <span>JAN</span>
+                <strong>02</strong>
+              </div>
+              <div class="envelope-address">
+                <span class="envelope-to-prefix">For</span>
+                <span class="envelope-to-name" id="envelope-to-name">My Love</span>
+              </div>
+
+              <!-- Interactive Wax Seal button -->
+              <button
+                type="button"
+                class="wax-seal"
+                id="wax-seal"
+                aria-label="Break wax seal to open your birthday letter"
+              >
+                <span class="wax-seal-inner">
+                  <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true">
+                    <path d="M12 20.5s-7.5-4.7-7.5-10.2C4.5 7.4 6.7 5.2 9.4 5.2c1.5 0 2.6.8 2.6.8s1.1-.8 2.6-.8c2.7 0 4.9 2.2 4.9 5.1 0 5.5-7.5 10.2-7.5 10.2z"/>
+                  </svg>
+                </span>
+              </button>
+            </div>
+            <p class="envelope-hint" id="envelope-hint">Click the wax seal to open</p>
+          </div>
+
+          <!-- Expanded Unfolded Letter Paper -->
+          <article class="letter-paper hidden" id="letter-paper" aria-label="Birthday love letter">
+            <div class="washi-tape washi-tape--blush letter-tape" aria-hidden="true"></div>
+            <div class="letter-header">
+              <span class="letter-date" id="letter-date">January 2, 2027</span>
+              <button type="button" class="text-btn" id="refold-btn">Fold letter back</button>
+            </div>
+            <h3 class="letter-salutation" id="letter-salutation">Happy Birthday, my love,</h3>
+            <div class="letter-body" id="letter-body"></div>
+            <div class="letter-signoff">
+              <p class="letter-closing" id="letter-closing">With all my heart, always,</p>
+              <p class="letter-signature" id="letter-signature">Yours Always</p>
+              <p class="letter-ps" id="letter-ps"></p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-divider" aria-hidden="true">♡ · ✦ · ♡</div>
+      <p class="footer-hand" id="footer-hand">Happy Birthday, My Love</p>
+      <p class="footer-note" id="footer-note">Made with love for your birthday · January 2, 2027</p>
+    </div>
+  </footer>
+
+  <!-- ==================== LIGHTBOX MODAL ==================== -->
+  <div class="lightbox hidden" id="lightbox" role="dialog" aria-modal="true" aria-labelledby="lb-caption">
+    <div class="lightbox-backdrop" id="lightbox-backdrop"></div>
+    <div class="lightbox-panel" role="document">
+      <button type="button" class="lightbox-close" id="lb-close" aria-label="Close memory viewer">×</button>
+
+      <button type="button" class="lightbox-nav lightbox-nav--prev" id="lb-prev" aria-label="Previous memory">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M15 18l-6-6 6-6"/>
+        </svg>
+      </button>
+
+      <figure class="lightbox-polaroid">
+        <div class="lightbox-media" id="lb-media"></div>
+        <figcaption class="lightbox-details">
+          <div class="lightbox-meta">
+            <span class="type-stamp" id="lb-date">SPRING</span>
+            <span class="lightbox-dot" aria-hidden="true">·</span>
+            <span class="lightbox-location" id="lb-location">Our favorite park</span>
+            <span class="lightbox-counter" id="lb-counter">01 / 09</span>
+          </div>
+          <h3 class="lightbox-caption" id="lb-caption">That golden hour walk</h3>
+          <p class="lightbox-story" id="lb-story"></p>
+        </figcaption>
+      </figure>
+
+      <button type="button" class="lightbox-nav lightbox-nav--next" id="lb-next" aria-label="Next memory">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M9 18l6-6-6-6"/>
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <script src="memories.js?v=5"></script>
+  <script src="app.js?v=3"></script>
+</body>
+</html>
